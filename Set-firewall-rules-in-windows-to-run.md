@@ -7,13 +7,5 @@ On Windows, press `Win+X`
 
 Open `Windows Terminal (Admin)`
 ```bash
-netsh advfirewall firewall add rule name="Allow9898" dir=in action=allow protocol=TCP localport=9898
-```
-Run `ipconfig` (Windows) or `ifconfig` / `ip a` (Linux/macOS) to confirm local network IP.
-
-Run as Administrator (Windows)
-On Windows, HttpListener requires admin privileges unless you explicitly grant permission.
-Register the URL prefix to avoid permission issues:
-```bash
-netsh http add urlacl url=http://192.168.1.106:9898/ user=Everyone
+netsh http add urlacl url="http://+:9898/" user=everyone
 ```
